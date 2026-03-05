@@ -1,0 +1,87 @@
+
+
+body {
+    margin: 0;
+    height: 100vh;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #e6f3f8, #cfe7f2);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.container {
+    text-align: center;
+    padding: 44px 50px;
+    width: 400px;
+    background: rgba(255, 255, 255, 0.88);
+    border-radius: 14px;
+    box-shadow: 0 10px 20px rgba(248, 226, 71, 0.55);
+    animation: popIn 0.4s ease;
+}
+
+@keyframes popIn {
+    from { opacity: 0; transform: translateY(16px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+.logo-img {
+   width: 80px;
+  height: 80px;
+  object-fit: contain;
+  border-radius: 50%;
+  border: 2px solid #f1c40f;
+  background: white;
+  padding: 4px;
+}
+
+@keyframes bob {
+    0%, 100% { transform: translateY(0); }
+    50%       { transform: translateY(-6px); }
+}
+
+.blue   { color: #0f0260; }
+.yellow { color: #f8e247; }
+
+h1 {
+    margin-bottom: 8px;
+    font-size: 28px;
+    letter-spacing: 2px;
+}
+
+p {
+    margin-bottom: 26px;
+    color: #555;
+    font-size: 14px;
+}
+
+button {
+    width: 100%;
+    padding: 13px;
+    margin: 8px 0;
+    font-size: 15px;
+    font-weight: bold;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    background: #e6f0f7;
+    color: #0f0260;
+    font-family: Arial, sans-serif;
+    transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+}
+
+button:hover {
+    background: #cfe7f2;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 14px rgba(15, 2, 96, 0.12);
+}
+
+#adminBtn {
+    background: #0f0260;
+    color: #f8e247;
+}
+
+#adminBtn:hover {
+    background: #1a0a8a;
+    box-shadow: 0 5px 14px rgba(15, 2, 96, 0.35);
+}

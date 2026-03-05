@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Dashboard</title>
+    <link rel="stylesheet" href="user-dashboard.css">
+</head>
+<body>
+
+<div class="wrapper">
+
+    <!-- ===== SIDEBAR ===== -->
+    <nav class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <div class="ham-menu" id="ham-toggle">
+                <span></span><span></span><span></span>
+            </div>
+            <div class="sidebar-brand">
+                <h2 class="sidebar-title">
+                    <span class="navyblue">USER</span>
+                    <span class="yellow">DASHBOARD</span>
+                </h2>
+            </div>
+        </div>
+
+        <div class="sidebar-user" id="sidebarUser">
+            <div class="avatar">👤</div>
+            <div>
+                <div class="user-name" id="sidebarName">Officer</div>
+                <div class="user-pos"  id="sidebarPos">Class Officer</div>
+            </div>
+        </div>
+
+        <div class="menu-items">
+            <button class="side-btn active" id="btn-addViolation" onclick="showSection('addViolation')">
+                ➕ ADD VIOLATION
+            </button>
+            <button class="side-btn" id="btn-myRecords" onclick="showSection('myRecords')">
+                📋 MY RECORDS
+            </button>
+        </div>
+
+       <div class="sb-logo-wrap">
+        <img src="LOGO.jpg" class="act-logo-img" alt="ACT Logo" />
+      </div>
+
+        <button class="side-btn logout-btn" onclick="logout()">🚪 LOG OUT</button>
+    </nav>
+
+    <!-- ===== MAIN ===== -->
+    <div class="main" id="mainContent">
+
+        <!-- ======= ADD VIOLATION SECTION ======= -->
+        <div class="section active" id="section-addViolation">
+            <h1>ADD VIOLATION</h1>
+
+            <!-- Toast -->
+            <div class="toast" id="toast">✅ Violation submitted successfully!</div>
+
+            <div class="two-panel">
+
+                <!-- LEFT: FORM -->
+                <div class="card form-card">
+                    <form id="violationForm">
+
+                        <div class="form-group">
+                            <label>ID NUMBER:</label>
+                            <input type="text" id="idNumber" maxlength="10" placeholder="00-000000" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>STUDENT NAME:</label>
+                            <input type="text" id="studentName" placeholder="Full name" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>STRAND:</label>
+                            <div class="custom-dropdown">
+                                <input type="text" id="strandInput" placeholder="Select Strand" readonly required>
+                                <div class="dropdown-list" id="strandList">
+                                    <div class="dropdown-item">TVL-ICT</div>
+                                    <div class="dropdown-item">TVL-HE</div>
+                                    <div class="dropdown-item">STEM</div>
+                                    <div class="dropdown-item">ABM</div>
+                                    <div class="dropdown-item">HUMSS</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label>GRADE LEVEL:</label>
+                            <div class="custom-dropdown">
+                                <input type="text" id="gradeInput" placeholder="Select Grade Level" readonly required>
+                                <div class="dropdown-list" id="gradeList">
+                                    <div class="dropdown-item">Grade 11</div>
+                                    <div class="dropdown-item">Grade 12</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label>SECTION:</label>
+                            <input type="text" id="sectionInput" placeholder="e.g. Liberty" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>VIOLATION:</label>
+                            <div class="custom-dropdown">
+                                <input type="text" id="violationInput" placeholder="Select Violation" readonly required>
+                                <div class="dropdown-list" id="violationList">
+                                    <div class="dropdown-item">No ID</div>
+                                    <div class="dropdown-item">Late</div>
+                                    <div class="dropdown-item">Improper Uniform</div>
+                                    <div class="dropdown-item">Using Phone in Class</div>
+                                    <div class="dropdown-item">Cutting Classes</div>
+                                    <div class="dropdown-item">Improper Haircut</div>
+                                    <div class="dropdown-item">Footwear Non-Compliance</div>
+                                    <div class="dropdown-item">Earrings (Boys)</div>
+                                    <div class="dropdown-item">Improper Tuck In</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label>STUDENT REASON:</label>
+                            <input type="text" id="studentReason" placeholder="Optional">
+                        </div>
+
+                        <div class="form-group">
+                            <label>DATE:</label>
+                            <input type="date" id="violationDate" required>
+                        </div>
+
+                        <button type="submit" class="submit-btn">SUBMIT</button>
+                    </form>
+                </div>
+
+                <!-- RIGHT: STUDENT PROFILE (live preview) -->
+                <div class="card profile-card">
+                    <h2>STUDENT PROFILE</h2>
+
+                    <div class="profile-top">
+                        <div class="profile-photo" id="guestProfilePhoto">
+                          <img id="guestPhotoImg" src="" alt="" style="display:none;width:100%;height:100%;object-fit:cover;border-radius:50%;" />
+                          <span id="guestPhotoPH">👤</span>
+                        </div>
+                        <div class="profile-fields">
+                            <div class="profile-row">
+                                <span class="pf-label">STUDENT ID:</span>
+                                <input type="text" id="pf-id" class="pf-input" readonly placeholder="—">
+                            </div>
+                            <div class="profile-row">
+                                <span class="pf-label">NAME:</span>
+                                <input type="text" id="pf-name" class="pf-input" readonly placeholder="—">
+                            </div>
+                            <div class="profile-row">
+                                <span class="pf-label">GRADE LEVEL:</span>
+                                <input type="text" id="pf-grade" class="pf-input" readonly placeholder="—">
+                            </div>
+                            <div class="profile-row">
+                                <span class="pf-label">STRAND:</span>
+                                <input type="text" id="pf-strand" class="pf-input" readonly placeholder="—">
+                            </div>
+                            <div class="profile-row">
+                                <span class="pf-label">SECTION:</span>
+                                <input type="text" id="pf-section" class="pf-input" readonly placeholder="—">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="profile-bottom">
+                        <div class="profile-row">
+                            <span class="pf-label">VIOLATION:</span>
+                            <input type="text" id="pf-violation" class="pf-input" readonly placeholder="—">
+                        </div>
+                        <div class="profile-row">
+                            <span class="pf-label">DATE:</span>
+                            <input type="text" id="pf-date" class="pf-input" readonly placeholder="—">
+                        </div>
+                        <div class="profile-row">
+                            <span class="pf-label">VIOLATION COUNT:</span>
+                            <input type="text" id="pf-count" class="pf-input" readonly placeholder="—">
+                        </div>
+                        <div class="profile-row">
+                            <span class="pf-label">CONSEQUENCES:</span>
+                            <input type="text" id="pf-consequence" class="pf-input" readonly placeholder="—">
+                        </div>
+                    </div>
+
+                    <!-- Legend -->
+                    <div class="legend">
+                        <span class="legend-title">LEGEND:</span>
+                        <span class="legend-dot red"></span><span class="legend-text">RED</span>
+                        <span class="legend-dot orange"></span><span class="legend-text">ORANGE</span>
+                        <span class="legend-dot yellowd"></span><span class="legend-text">YELLOW</span>
+                        <div class="legend-desc">
+                            🔴 Red = 3 Consecutive Violations<br>
+                            🟠 Orange = 2 Violations<br>
+                            🟡 Yellow = 1 Remark
+                        </div>
+                    </div>
+                </div>
+
+            </div><!-- end two-panel -->
+        </div><!-- end section-addViolation -->
+
+        <!-- ======= MY RECORDS SECTION ======= -->
+        <div class="section" id="section-myRecords">
+            <h1>MY SUBMITTED RECORDS</h1>
+
+            <div class="search-row">
+                <input type="text" id="searchInput" class="search-box" placeholder="🔍 Search by ID, name, or violation..." oninput="searchRecords()">
+            </div>
+
+            <div class="table-wrap">
+                <table class="violation-table" id="myTable">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Student Name</th>
+                            <th>Strand</th>
+                            <th>Violation</th>
+                            <th>Date</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="myTableBody">
+                        <tr><td colspan="6" class="empty-row">No records submitted yet.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+    </div><!-- end main -->
+</div><!-- end wrapper -->
+
+<script src="user-dashboard.js"></script>
+</body>
+</html>

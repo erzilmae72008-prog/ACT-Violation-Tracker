@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <meta charset="UTF-8">
+    <title>Violation Tracker | Admin Login</title>
+    <link rel="stylesheet" href="admin-login.css">
+</head>
+<body>
+
+<div class="login-card">
+    <img src="LOGO.jpg" alt="Logo" class="logo-img">
+
+    <h1>
+        <span class="blue">VIOLATION</span>
+        <span class="yellow">TRACKER</span>
+    </h1>
+    <p class="subtitle">Admin Login</p>
+
+    <div class="alert success-msg" id="successMsg">✅ Login successful! Redirecting...</div>
+    <div class="alert error-msg"   id="errorMsg">❌ Invalid admin credentials.</div>
+
+    <div class="input-group">
+        <i class="fa-solid fa-user left-icon"></i>
+        <input type="text" id="username" placeholder="Admin Username" required>
+    </div>
+
+    <div class="input-group">
+        <i class="fa-solid fa-lock left-icon"></i>
+        <input type="password" id="password" placeholder="Password" required>
+        <i class="fa-solid fa-eye right-icon" id="eyeIcon" onclick="togglePassword()"></i>
+    </div>
+
+    <button class="btn" onclick="login()">LOGIN</button>
+
+    <button class="back-btn" onclick="window.location.href='index.html'">← Back to Home</button>
+</div>
+
+<script src="admin-login.js"></script>
+</body>
+</html>

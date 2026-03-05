@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Admin Dashboard</title>
+  <link rel="stylesheet" href="admin-dashboard.css" />
+</head>
+<body>
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar closed" id="sidebar">
+
+    <!-- Hamburger always visible -->
+    <div class="ham-menu" id="hamMenu">
+      <span></span><span></span><span></span>
+    </div>
+
+    <!-- All sidebar content hidden when closed -->
+    <div class="sidebar-content">
+
+      <div class="sidebar-header">
+        <h2 class="sb-title">ADMIN <span class="sb-gold">DASHBOARD</span></h2>
+      </div>
+
+      <div class="sb-admin-box">
+        <span class="sb-lock">🔐</span>
+        <div>
+          <div class="sb-admin-name">School Admin</div>
+          <div class="sb-admin-role">School Administrator</div>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <a href="#" class="nav-item active" data-page="violation-history">
+          📋 <span class="nav-text">VIOLATION HISTORY</span>
+        </a>
+        <a href="#" class="nav-item" data-page="student-records">
+          🎓 <span class="nav-text">STUDENT RECORDS</span>
+        </a>
+        <a href="#" class="nav-item" data-page="registration">
+          👥 <span class="nav-text">REGISTRATION</span>
+        </a>
+      </nav>
+
+      <div class="sb-logo-wrap">
+        <img src="LOGO.jpg" class="act-logo-img" alt="ACT Logo" />
+      </div>
+
+      <a href="index.html" class="logout-btn" onclick="handleLogout(event)">
+        🚪 <span class="logout-text">LOG OUT</span>
+      </a>
+
+    </div>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <main class="main-content" id="mainContent">
+    <header class="topbar"></header>
+
+    <!-- VIOLATION HISTORY PAGE -->
+    <section class="page active" id="page-violation-history">
+      <div class="page-inner">
+        <h1 class="page-title">VIOLATION HISTORY</h1>
+        <div class="table-wrapper">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Strand</th>
+                <th>Violation</th>
+                <th>Date</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="violationTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- STUDENT RECORDS PAGE -->
+    <section class="page" id="page-student-records">
+      <div class="page-inner">
+        <h1 class="page-title">STUDENT RECORDS</h1>
+
+        <!-- Outer wrapper: starts centered, expands to two columns on reveal -->
+        <div class="sr-wrapper" id="srWrapper">
+
+          <!-- FORM CARD — starts centered, slides left after submit -->
+          <div class="sr-form-card" id="srFormCard">
+            <form id="srForm" onsubmit="handleStudentSearch(event)">
+
+              <p class="sr-hint">Enter a student ID to pull their registered information.</p>
+
+              <div class="sr-field">
+                <label class="sr-label">ID NUMBER:</label>
+                <input type="text" id="srId" class="sr-input" placeholder="e.g. 24-001234" required oninput="autoFillStudent(this.value)" />
+              </div>
+
+              <div class="sr-field">
+                <label class="sr-label">NAME:</label>
+                <input type="text" id="srName" class="sr-input sr-readonly" placeholder="Auto-filled" readonly />
+              </div>
+
+              <div class="sr-field">
+                <label class="sr-label">GRADE:</label>
+                <input type="text" id="srGrade" class="sr-input sr-readonly" placeholder="Auto-filled" readonly />
+              </div>
+
+              <div class="sr-field">
+                <label class="sr-label">STRAND:</label>
+                <input type="text" id="srStrand" class="sr-input sr-readonly" placeholder="Auto-filled" readonly />
+              </div>
+
+              <div class="sr-field">
+                <label class="sr-label">SECTION:</label>
+                <input type="text" id="srSection" class="sr-input sr-readonly" placeholder="Auto-filled" readonly />
+              </div>
+
+              <div class="sr-field">
+                <label class="sr-label">TEACHER:</label>
+                <input type="text" id="srTeacher" class="sr-input sr-readonly" placeholder="Auto-filled" readonly />
+              </div>
+
+              <p class="sr-not-found" id="srNotFound" style="display:none;">⚠ No student found with this ID.</p>
+
+              <div class="sr-submit-row">
+                <button type="submit" class="sr-submit-btn">VIEW RECORD</button>
+              </div>
+
+            </form>
+          </div>
+
+          <!-- PROFILE CARD — hidden, slides in from right -->
+          <div class="sr-profile-card" id="srProfileCard">
+            <h2 class="sr-profile-title">STUDENT PROFILE</h2>
+            <div class="sr-profile-photo-wrap">
+              <div class="sr-profile-photo">
+                <img id="srPhotoImg" src="" alt="" style="display:none;width:100%;height:100%;object-fit:cover;border-radius:50%;" />
+                <span class="sr-photo-placeholder" id="srPhotoPH">👤</span>
+              </div>
+            </div>
+            <p class="sr-profile-name" id="srProfileName"></p>
+            <p class="sr-profile-id" id="srProfileId"></p>
+            <button class="sr-view-more-btn" onclick="openProfileModal()">view more</button>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- REGISTRATION PAGE -->
+    <section class="page" id="page-registration">
+      <div class="page-inner reg-page-inner">
+
+        <!-- Two floating buttons above box -->
+        <div class="reg-tabs">
+          <button class="reg-tab active" id="tab-addstudent" onclick="switchRegTab('addstudent')">Registration</button>
+          <button class="reg-tab" id="tab-officers" onclick="switchRegTab('officers')">Access</button>
+        </div>
+
+        <!-- Solid blue box -->
+        <div class="reg-box">
+
+          <!-- REGISTRATION TAB — uses same sr-field/sr-label/sr-input as rest of dashboard -->
+          <div class="reg-tab-content active" id="regcontent-addstudent">
+            <form id="addStudentForm" onsubmit="addStudent(event)" class="reg-form-layout">
+
+              <!-- Left: fields using existing sr- classes -->
+              <div class="reg-form-fields">
+                <div class="sr-field">
+                  <label class="sr-label">FULL NAME:</label>
+                  <input type="text" id="asName" class="sr-input" placeholder="Last name, First name Middle I." required />
+                </div>
+                <div class="sr-field">
+                  <label class="sr-label">ID NUMBER:</label>
+                  <input type="text" id="asId" class="sr-input" placeholder="e.g. 24-001234" required />
+                </div>
+                <div class="sr-field">
+                  <label class="sr-label">GRADE:</label>
+                  <select id="asGrade" class="sr-input" required>
+                    <option value="">-- Select Grade --</option>
+                    <option value="Grade 11">Grade 11</option>
+                    <option value="Grade 12">Grade 12</option>
+                  </select>
+                </div>
+                <div class="sr-field">
+                  <label class="sr-label">STRAND:</label>
+                  <select id="asStrand" class="sr-input" required>
+                    <option value="">-- Select Strand --</option>
+                    <option value="TVL-ICT">TVL-ICT</option>
+                    <option value="TVL-HE">TVL-HE</option>
+                    <option value="STEM">STEM</option>
+                    <option value="ABM">ABM</option>
+                    <option value="HUMSS">HUMSS</option>
+                  </select>
+                </div>
+                <div class="sr-field">
+                  <label class="sr-label">SECTION:</label>
+                  <select id="asSection" class="sr-input" required>
+                    <option value="">-- Select Section --</option>
+                    <option value="GARNET">GARNET</option>
+                    <option value="AQUAMARINE">AQUAMARINE</option>
+                    <option value="RUBY">RUBY</option>
+                    <option value="SAPPHIRE">SAPPHIRE</option>
+                    <option value="TORQUOISE">TORQUOISE</option>
+                    <option value="MOONSTONE">MOONSTONE</option>
+                    <option value="CARNELIAN">CARNELIAN</option>
+                    <option value="FLOURIDE">FLOURIDE</option>
+                    <option value="PEARL">PEARL</option>
+                    <option value="OPAL">OPAL</option>
+                    <option value="AMETHYST">AMETHYST</option>
+                    <option value="DIAMOND">DIAMOND</option>
+                    <option value="TOPAZ">TOPAZ</option>
+                    <option value="INDEPENDENCE">INDEPENDENCE</option>
+                    <option value="COMPASSION">COMPASSION</option>
+                    <option value="PERSISTENCE">PERSISTENCE</option>
+                    <option value="CANDOR">CANDOR</option>
+                    <option value="VERSATILITY">VERSATILITY</option>
+                    <option value="INNOVATIVENESS">INNOVATIVENESS</option>
+                    <option value="BRAVERY">BRAVERY</option>
+                    <option value="EXCELLENCE">EXCELLENCE</option>
+                    <option value="CREATIVITY">CREATIVITY</option>
+                    <option value="TENACITY">TENACITY</option>
+                    <option value="LIBERTY">LIBERTY</option>
+                    <option value="DILIGENCE">DILIGENCE</option>
+                    <option value="EQUALITY">EQUALITY</option>
+                    <option value="DISCIPLINE">DISCIPLINE</option>
+                  </select>
+                </div>
+                <div class="sr-field">
+                  <label class="sr-label">TEACHER:</label>
+                  <input type="text" id="asTeacher" class="sr-input" placeholder="Adviser / Teacher name" />
+                </div>
+                <div class="sr-field">
+                  <label class="sr-label">GENDER:</label>
+                  <select id="asGender" class="sr-input">
+                    <option value="">-- Select Gender --</option>
+                    <option value="MALE">Male</option>
+                    <option value="FEMALE">Female</option>
+                  </select>
+                </div>
+                <div class="sr-submit-row">
+                  <button type="submit" class="sr-submit-btn">ADD STUDENT</button>
+                </div>
+              </div>
+
+              <!-- Right: photo upload -->
+              <div class="reg-form-right">
+                <div class="reg-photo-box" id="regPhotoBox" onclick="document.getElementById('regPhotoInput').click()">
+                  <img id="regPhotoPreview" src="" alt="" style="display:none;width:100%;height:100%;object-fit:cover;border-radius:4px;" />
+                  <div class="reg-photo-placeholder" id="regPhotoPlaceholder">
+                    <span style="font-size:44px;">👤</span>
+                    <span style="font-size:11px;margin-top:6px;opacity:0.7;">Click to add photo</span>
+                  </div>
+                </div>
+                <input type="file" id="regPhotoInput" accept="image/*" style="display:none;" onchange="previewRegPhoto(event)" />
+              </div>
+
+            </form>
+          </div>
+
+          <!-- ACCESS TAB — uses same data-table / search-input / delete-btn as rest of dashboard -->
+          <div class="reg-tab-content" id="regcontent-officers">
+            <div class="toolbar">
+              <input type="text" class="search-input" id="officerSearch" placeholder="🔍 Search officers..." oninput="renderOfficers()">
+            </div>
+            <div class="table-wrapper">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Username</th>
+                    <th>Full Name</th>
+                    <th>Position</th>
+                    <th>Registered</th>
+                    <th>Submissions</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody id="officersBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- VIOLATION DETAILS MODAL -->
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal-box">
+      <div class="modal-top">
+        <div class="modal-photo-wrap">
+          <div class="modal-photo">
+            <img id="mPhotoImg" src="" alt="" style="display:none;width:100%;height:100%;object-fit:cover;border-radius:4px;" />
+            <span class="photo-placeholder" id="mPhotoPH">👤</span>
+          </div>
+        </div>
+        <div class="modal-student-info">
+          <div class="modal-field-row">
+            <span class="modal-field-label">STUDENT ID:</span>
+            <div class="modal-field-value" id="mStudentId"></div>
+          </div>
+          <div class="modal-field-row">
+            <span class="modal-field-label">NAME:</span>
+            <div class="modal-field-value" id="mName"></div>
+          </div>
+          <div class="modal-field-row">
+            <span class="modal-field-label">GRADE &amp; SECTION:</span>
+            <div class="modal-field-value" id="mGradeSection"></div>
+          </div>
+          <div class="modal-field-row">
+            <span class="modal-field-label">STRAND:</span>
+            <div class="modal-field-value" id="mStrand"></div>
+          </div>
+        </div>
+      </div>
+      <div class="modal-divider"></div>
+      <div class="modal-bottom">
+        <div class="modal-field-row">
+          <span class="modal-field-label">VIOLATIONS:</span>
+          <div class="modal-field-value" id="mViolation"></div>
+        </div>
+        <div class="modal-field-row">
+          <span class="modal-field-label">STUDENT REASON'S:</span>
+          <div class="modal-field-value" id="mReason"></div>
+        </div>
+        <div class="modal-field-row">
+          <span class="modal-field-label">ISSUED BY:</span>
+          <div class="modal-field-value" id="mIssuedBy"></div>
+        </div>
+        <div class="modal-field-row">
+          <span class="modal-field-label">DATE ISSUED:</span>
+          <div class="modal-field-value" id="mDateIssued"></div>
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button class="modal-close-btn" onclick="closeModal()">CLOSE</button>
+        <button class="modal-record-btn" onclick="recordViolation()">RECORD</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- STUDENT PROFILE MODAL (view more) -->
+  <div class="modal-overlay" id="profileModalOverlay">
+    <div class="profile-modal-box">
+
+      <h2 class="profile-modal-title">STUDENT PROFILE</h2>
+
+      <!-- Top: photo + info -->
+      <div class="profile-modal-top">
+        <div class="profile-modal-photo">
+          <img id="pmPhotoImg" src="" alt="" style="display:none;width:100%;height:100%;object-fit:cover;border-radius:50%;" />
+          <span class="profile-photo-placeholder" id="pmPhotoPH">👤</span>
+        </div>
+        <div class="profile-modal-info">
+          <p class="pmi-name" id="pmName"></p>
+          <p class="pmi-id" id="pmId"></p>
+          <p class="pmi-detail" id="pmGrade"></p>
+          <p class="pmi-detail" id="pmStrand"></p>
+        </div>
+        <div class="profile-modal-info-right">
+          <p class="pmi-detail" id="pmSection"></p>
+          <p class="pmi-detail" id="pmGender">FEMALE</p>
+          <p class="pmi-detail" id="pmAdviser">MS. LORRAINE CABANES</p>
+        </div>
+      </div>
+
+      <div class="profile-modal-divider"></div>
+
+      <!-- Violations section -->
+      <div class="profile-violations-box">
+        <p class="pv-title">STUDENT'S VIOLATIONS</p>
+
+        <div class="pv-warning-bar">
+          <span>⚠ VIOLATION COUNT: <span id="pvViolationCount">0</span></span>
+          <span id="pvEscalationMsg"></span>
+        </div>
+
+        <div class="pv-columns">
+          <!-- Not Yet Handled -->
+          <div class="pv-col">
+            <p class="pv-col-title red">🔴 NOT YET HANDLED</p>
+            <div id="pvUnhandledList"></div>
+          </div>
+          <!-- Handled -->
+          <div class="pv-col">
+            <p class="pv-col-title green">🟢 HANDLED / COMPLETED</p>
+            <div id="pvHandledList"></div>
+          </div>
+        </div>
+
+        <div class="pv-escalation" id="pvEscalationBar" style="display:none;">
+          ⚠ Escalation Action: Guidance Referral
+        </div>
+      </div>
+
+      <div class="profile-modal-actions">
+        <button class="modal-close-btn" onclick="closeProfileModal()">CLOSE</button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- HANDLE MODAL -->
+  <div class="modal-overlay" id="handleModalOverlay">
+    <div class="handle-modal-box">
+      <h2 class="handle-modal-title">HANDLE VIOLATION</h2>
+
+      <div class="handle-field">
+        <label class="handle-label">VIOLATION:</label>
+        <div class="handle-value" id="hvViolation"></div>
+      </div>
+
+      <div class="handle-field">
+        <label class="handle-label">ACTION TAKEN:</label>
+        <select id="hvAction" class="handle-input">
+          <option value="">-- Select Action --</option>
+          <option value="Written Warning">Written Warning</option>
+          <option value="Verbal Warning">Verbal Warning</option>
+          <option value="Detention">Detention</option>
+          <option value="Parent Meeting">Parent Meeting</option>
+          <option value="Guidance Referral">Guidance Referral</option>
+          <option value="Suspension">Suspension</option>
+        </select>
+      </div>
+
+      <div class="handle-field">
+        <label class="handle-label">DATE RESOLVED:</label>
+        <select id="hvMonth" class="handle-input-sm">
+          <option value="">Month</option>
+          <option value="01">January</option>
+          <option value="02">February</option>
+          <option value="03">March</option>
+          <option value="04">April</option>
+          <option value="05">May</option>
+          <option value="06">June</option>
+          <option value="07">July</option>
+          <option value="08">August</option>
+          <option value="09">September</option>
+          <option value="10">October</option>
+          <option value="11">November</option>
+          <option value="12">December</option>
+        </select>
+        <select id="hvDay" class="handle-input-sm"></select>
+        <select id="hvYear" class="handle-input-sm"></select>
+      </div>
+
+      <div class="handle-field">
+        <label class="handle-label">HANDLED BY:</label>
+        <input type="text" id="hvHandledBy" class="handle-input" placeholder="Enter name" />
+      </div>
+
+      <div class="handle-actions">
+        <button class="modal-close-btn" onclick="closeHandleModal()">CANCEL</button>
+        <button class="modal-record-btn" onclick="confirmHandle()">CONFIRM</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="admin-dashboard.js"></script>
+</body>
+</html>
